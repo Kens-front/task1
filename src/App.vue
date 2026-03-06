@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import {ElCard, ElButton} from "element-plus";
 import {items} from "@/shared/constants";
+
+const cards = items.slice(0, 3)
 </script>
 
 <template>
   <div class="page">
     <div class="cards">
       <el-card
-          v-for="card of items"
+          v-for="card of cards"
           :key="card.title"
           class="box-card">
         <template #header>
@@ -20,10 +22,21 @@ import {items} from "@/shared/constants";
         />
       </el-card>
     </div>
+
+    <div>
+      <el-button type="primary">1</el-button>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
